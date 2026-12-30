@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Новогодняя битва</title>
+<style>
+:root{--bg:#08131b;--panel:#10232d;--panel2:#17313b;--text:#f4f7f5;--muted:#a9bdba;--mint:#9ce2c4;--gold:#ffd27a;--red:#e77b75}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0,#21443d 0,transparent 32%),linear-gradient(145deg,#071019,#10252c 60%,#152b2d);color:var(--text);font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+.wrap{max-width:980px;margin:auto;padding:24px 16px 56px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:32px}.brand{font-weight:850;letter-spacing:.08em;font-size:13px;color:var(--mint)}.pill{border:1px solid #44645e;border-radius:99px;padding:7px 12px;color:var(--muted);font-size:12px}
+.hero{text-align:center;padding:30px 0 24px}.eyebrow{color:var(--gold);font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:700}.hero h1{font-size:clamp(38px,8vw,68px);line-height:1.02;margin:12px 0;background:linear-gradient(100deg,#fff,#a9e8ca 55%,#ffd27a);-webkit-background-clip:text;color:transparent}.hero p{color:var(--muted);max-width:540px;margin:0 auto}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}.card{background:linear-gradient(160deg,#17313b,#10232d);border:1px solid #31504e;border-radius:22px;padding:22px;box-shadow:0 18px 50px #0003}.card h2{margin:0 0 8px;font-size:22px}.card p{margin:0 0 18px;color:var(--muted);font-size:14px}.field{width:100%;padding:14px 15px;border-radius:12px;border:1px solid #45615e;background:#091921;color:white;font:inherit;outline:none}.field:focus{border-color:var(--mint)}button{border:0;border-radius:12px;padding:13px 17px;font:700 15px system-ui;cursor:pointer;background:var(--mint);color:#092019}button.secondary{background:#27434a;color:#eff8f2;border:1px solid #46615e}button.gold{background:var(--gold);color:#29200d}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.wide{width:100%}.hidden{display:none!important}.status{margin-top:12px;color:var(--mint);font-size:13px;min-height:20px}.room{margin-top:18px}.roomhead{display:flex;justify-content:space-between;align-items:center;gap:12px}.code{font-size:13px;color:var(--gold);letter-spacing:.12em}.question{font-size:clamp(23px,4vw,36px);line-height:1.2;margin:20px 0}.answer{display:flex;gap:10px}.answer input{flex:1;min-width:0}.teams{display:grid;gap:9px;margin-top:14px}.team{display:flex;justify-content:space-between;gap:10px;background:#0b1c24;border:1px solid #29454a;border-radius:12px;padding:12px}.muted{color:var(--muted)}.score{color:var(--gold);font-weight:800}.note{font-size:12px;color:var(--muted);margin-top:22px;text-align:center}.snow{color:#d5eee3}.hosttools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.hosttools button{flex:1}.divider{height:1px;background:#31504e;margin:18px 0}
+@media(max-width:680px){.grid{grid-template-columns:1fr}.wrap{padding-top:16px}.hero{padding-top:18px}.card{padding:18px}.top{margin-bottom:20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand">✦ NEW YEAR · GAME NIGHT</div><div class="pill">ДЕМО-ВЕРСИЯ</div></header>
+<section class="hero"><div class="eyebrow">Праздничная игровая комната</div><h1>Новогодняя<br>битва</h1><p>Соберите команды, отвечайте на вопросы и выясните, кто заберёт звание чемпионов вечера.</p></section>
+<div class="grid" id="entry">
+<section class="card"><h2>🎄 Я участник</h2><p>Введи название команды и подключись к игре.</p><input class="field" id="teamName" maxlength="24" placeholder="Например, Снежные барсы"><div class="actions"><button class="wide" id="joinBtn">Войти в игру</button></div><div class="status" id="joinStatus"></div></section>
+<section class="card"><h2>⭐ Я ведущий</h2><p>Открой панель ведущего, чтобы управлять раундами и счётом.</p><input class="field" id="hostPin" inputmode="numeric" placeholder="Код ведущего (1234)"><div class="actions"><button class="wide secondary" id="hostBtn">Открыть панель</button></div><div class="status" id="hostStatus"></div></section>
+</div>
+<section class="card room hidden" id="room">
+<div class="roomhead"><div><div class="eyebrow">Игровая комната</div><h2 id="roomTitle">Команда</h2></div><div class="code">КОМНАТА · NY2027</div></div>
+<div class="divider"></div><div class="muted" id="roundLabel">Ожидаем начала игры</div><div class="question" id="question">Ведущий скоро запустит первый вопрос.</div>
+<div id="answerArea" class="hidden"><div class="answer"><input class="field" id="answerText" placeholder="Твой ответ"><button id="sendAnswer">Отправить</button></div><div class="status" id="answerStatus"></div></div>
+<div id="hostPanel" class="hidden"><div class="divider"></div><h2>Панель ведущего</h2><div class="hosttools"><button id="nextBtn" class="gold">Следующий вопрос →</button><button id="showBtn" class="secondary">Показать ответ</button><button id="resetBtn" class="secondary">Сбросить демо</button></div><div class="teams" id="teams"></div><div class="status" id="hostMessage"></div></div>
+<div class="note">Сейчас это демонстрационный режим на одном устройстве. Для общей игры на телефонах подключим онлайн-синхронизацию следующим шагом.</div>
+</section>
+<p class="note snow">✧ Пусть победит самая дружная команда ✧</p>
+</div>
+<script>
+const questions=[
+{q:"Как называется традиционный новогодний напиток из мандаринов, который часто подают на праздничный стол?",a:"Мандариновый сок (принимаются варианты с мандаринами)"},
+{q:"Какой персонаж приходит в гости к Деду Морозу и помогает ему?",a:"Снегурочка"},
+{q:"Сколько ударов курантов обычно отсчитывают наступление Нового года?",a:"12"},
+{q:"Как называется украшение из переплетённых хвойных веток, которое вешают на дверь?",a:"Рождественский венок"},
+{q:"Какой месяц завершает календарный год?",a:"Декабрь"}
+];
+let teams=[],qIndex=-1,answerShown=false,isHost=false,currentTeam="";
+const $=id=>document.getElementById(id);
+function renderTeams(){ $("teams").innerHTML=teams.length?teams.map(t=>`<div class="team"><span>${escapeHtml(t.name)}</span><b class="score">${t.score} балл.</b></div>`).join(""):'<div class="muted">Команд пока нет.</div>'; }
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+$("joinBtn").onclick=()=>{const n=$("teamName").value.trim();if(!n){$("joinStatus").textContent="Сначала введи название команды.";return;}if(teams.some(t=>t.name.toLowerCase()===n.toLowerCase())){$("joinStatus").textContent="Такое название уже занято.";return;}teams.push({name:n,score:0});currentTeam=n;showRoom(false);$("roomTitle").textContent=n;$("joinStatus").textContent="";renderTeams();};
+$("hostBtn").onclick=()=>{if($("hostPin").value!=="1234"){$("hostStatus").textContent="Неверный код. Для демо используй 1234.";return;}isHost=true;showRoom(true);$("roomTitle").textContent="Панель ведущего";renderTeams();};
+function showRoom(host){$("entry").classList.add("hidden");$("room").classList.remove("hidden");$("hostPanel").classList.toggle("hidden",!host);$("answerArea").classList.toggle("hidden",host);if(host)$("hostMessage").textContent="Ты управляешь демонстрационной игрой.";}
+$("nextBtn").onclick=()=>{qIndex=(qIndex+1)%questions.length;answerShown=false;$("roundLabel").textContent=`ВОПРОС ${qIndex+1} ИЗ ${questions.length}`;$("question").textContent=questions[qIndex].q;$("hostMessage").textContent="Вопрос запущен. В демо-режиме его видит это устройство.";};
+$("showBtn").onclick=()=>{if(qIndex<0){$("hostMessage").textContent="Сначала запусти вопрос.";return;}answerShown=!answerShown;$("hostMessage").textContent=answerShown?"Ответ: "+questions[qIndex].a:"Ответ скрыт."};
+$("sendAnswer").onclick=()=>{const a=$("answerText").value.trim();if(!a){$("answerStatus").textContent="Напиши ответ.";return;}$("answerStatus").textContent="Ответ записан в демо-режиме."; $("answerText").value="";};
+$("resetBtn").onclick=()=>{teams=[];qIndex=-1;$("question").textContent="Ведущий скоро запустит первый вопрос.";$("roundLabel").textContent="Ожидаем начала игры";renderTeams();$("hostMessage").textContent="Демо сброшено.";};
+</script>
+</body></html>
